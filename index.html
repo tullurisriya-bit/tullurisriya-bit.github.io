@@ -49,8 +49,8 @@
 
   /* PHOTO */
   .hero-photo-wrap { flex-shrink: 0; }
-  .hero-photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent-mid); box-shadow: 0 8px 32px rgba(180,83,9,0.18); display: block; }
-  .hero-photo-placeholder { width: 220px; height: 220px; border-radius: 50%; background: linear-gradient(135deg, #FEF3C7, #FDE68A); border: 4px solid var(--accent-mid); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--accent); font-family: var(--mono); font-size: 11px; text-align: center; padding: 20px; box-shadow: 0 8px 32px rgba(180,83,9,0.18); }
+  .hero-photo { width: 300px; height: 360px; border-radius: 20px; object-fit: cover; object-position: center top; border: 3px solid var(--accent-mid); box-shadow: 0 16px 48px rgba(180,83,9,0.22), 0 4px 12px rgba(180,83,9,0.12); display: block; }
+  .hero-photo-placeholder { width: 300px; height: 360px; border-radius: 20px; background: linear-gradient(135deg, #FEF3C7, #FDE68A); border: 3px solid var(--accent-mid); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--accent); font-family: var(--mono); font-size: 11px; text-align: center; padding: 20px; box-shadow: 0 16px 48px rgba(180,83,9,0.22); }
 
   /* SECTIONS */
   .section-wrap { padding: 100px 48px; max-width: 1160px; margin: 0 auto; }
@@ -69,31 +69,37 @@
   .stat-label { color: var(--muted); font-size: 12px; margin-top: 6px; font-weight: 500; }
 
   /* PROJECTS */
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 20px; }
-  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; display: flex; flex-direction: column; box-shadow: var(--shadow); }
-  .project-card:hover { border-color: var(--accent-mid); box-shadow: var(--shadow-md); transform: translateY(-2px); }
-  .project-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
-  .project-img { background: linear-gradient(135deg, #FEF3C7, #FDE68A); display: flex; align-items: center; justify-content: center; height: 220px; overflow: hidden; }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-md); }
+  .project-card { background: var(--card); border: none; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; transition: background 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+  .project-card:hover { background: #FFFEF9; box-shadow: inset 0 0 0 2px var(--accent-mid); z-index: 1; position: relative; }
+  .project-card:nth-child(even) { border-right: none; }
+  .project-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 7fr; border-right: none; }
+  .project-card.featured:last-of-type { border-bottom: none; }
+  .project-img { background: linear-gradient(135deg, #2A1A08 0%, #3D2409 100%); display: flex; align-items: center; justify-content: center; height: 240px; overflow: hidden; position: relative; }
+  .project-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 60%, rgba(28,18,8,0.4) 100%); pointer-events: none; }
   .project-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .project-card.featured .project-img { height: 100%; min-height: 320px; }
+  .project-card.featured .project-img { height: 100%; min-height: 380px; }
   .img-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px; color: var(--muted); text-align: center; }
   .img-placeholder .icon { font-size: 36px; opacity: 0.5; }
   .img-placeholder span { font-size: 11px; font-family: var(--mono); opacity: 0.6; color: var(--accent); }
-  .project-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
+  .project-body { padding: 32px; flex: 1; display: flex; flex-direction: column; }
   .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-  .project-status { font-family: var(--mono); font-size: 10px; padding: 3px 9px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; font-weight: 600; }
+  .project-status { font-family: var(--mono); font-size: 10px; padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; font-weight: 700; letter-spacing: 0.05em; }
   .status-live { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
   .status-completed { background: #F5F5F4; color: var(--muted); border: 1px solid var(--border); }
-  .project-org { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 8px; font-weight: 600; }
-  .project-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; color: var(--text); }
-  .project-card.featured .project-title { font-size: 23px; }
-  .project-desc { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 14px; flex: 1; }
-  .project-highlights { margin-bottom: 20px; }
-  .highlight { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: 13px; margin-bottom: 7px; }
-  .highlight::before { content: "→"; color: var(--accent); flex-shrink: 0; font-family: var(--mono); font-weight: 600; }
-  .project-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-  .tag { background: var(--tag-bg); border: 1px solid var(--border); color: var(--muted); padding: 3px 10px; border-radius: 4px; font-size: 11px; font-family: var(--mono); font-weight: 500; }
-  .patent-badge { display: inline-flex; align-items: center; gap: 5px; background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-family: var(--mono); font-weight: 600; }
+  .project-org { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 10px; font-weight: 600; text-transform: uppercase; }
+  .project-title { font-size: 19px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.02em; color: var(--text); line-height: 1.25; }
+  .project-card.featured .project-title { font-size: 24px; }
+  .project-desc { color: var(--muted); font-size: 14px; line-height: 1.75; margin-bottom: 16px; }
+  .project-highlights { margin-bottom: 20px; border-left: 2px solid var(--accent-light); padding-left: 14px; }
+  .highlight { color: var(--muted); font-size: 13.5px; margin-bottom: 9px; line-height: 1.6; }
+  .highlight strong { color: var(--text); font-weight: 600; }
+  .highlight::before { content: ""; }
+  .tech-block { margin-bottom: 16px; }
+  .tech-block-label { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tag { background: var(--tag-bg); border: 1px solid var(--border); color: var(--accent2); padding: 4px 10px; border-radius: 5px; font-size: 11px; font-family: var(--mono); font-weight: 600; }
+  .patent-badge { display: inline-flex; align-items: center; gap: 5px; background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E; padding: 4px 10px; border-radius: 5px; font-size: 11px; font-family: var(--mono); font-weight: 700; }
 
   /* SKILLS */
   #skills-strip { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -134,7 +140,9 @@
     .hero-photo-wrap { display: flex; justify-content: center; order: -1; }
     .project-card.featured { grid-template-columns: 1fr; }
     .about-grid { grid-template-columns: 1fr; }
-    .projects-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; border-radius: 12px; }
+    .project-card:nth-child(even) { border-right: none; }
+    .project-card { border-right: none; }
     footer { flex-direction: column; gap: 6px; text-align: center; }
   }
 </style>
@@ -207,43 +215,45 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <div class="project-org">NAGOYA UNIVERSITY — SUZUKI LAB</div>
-            <span class="project-status status-completed">Completed</span>
+            <div class="project-org">Nagoya University · Suzuki Lab · JUACEP Funded</div>
+            <span class="project-status status-completed">Completed · Jun–Aug 2026</span>
           </div>
           <h3 class="project-title">VLA Safety Layer for Wheelchair Autonomous Navigation</h3>
-          <p class="project-desc">Funded research at Nagoya University (JUACEP Program) under Assoc. Prof. Hiroyuki Okuda. Deployed OmniVLA-7.5B on a WHILL CR2 powered wheelchair and designed a real-time safety layer framework providing LiDAR-based obstacle avoidance and automatic goal detection — without modifying the underlying VLA model.</p>
+          <p class="project-desc">Funded research under Assoc. Prof. Hiroyuki Okuda. Deployed <strong>OmniVLA-7.5B</strong> on a WHILL CR2 powered wheelchair. Designed a real-time safety framework layered on top of the VLA — no model retraining — combining MPPI trajectory optimization, gradient MPC, and KISS-ICP LiDAR odometry for obstacle avoidance and automatic goal detection.</p>
           <div class="project-highlights">
-            <div class="highlight">Improved hard-path obstacle avoidance success from 0% to 100% across 72 real robot trials</div>
-            <div class="highlight">Gradient MPC (Adam optimization) achieved 4× reduction in task completion time vs. baseline MPPI</div>
-            <div class="highlight">Integrated KISS-ICP LiDAR odometry in ROS2/Python/PyTorch — targeting IROS/ICRA/RA-L publication</div>
+            <div class="highlight"><strong>0% → 100%</strong> hard-path obstacle avoidance across 72 real-robot trials</div>
+            <div class="highlight"><strong>4× faster</strong> task completion — gradient MPC (Adam optimizer) vs. baseline MPPI</div>
+            <div class="highlight">KISS-ICP LiDAR odometry integrated in <strong>ROS2 / Python / PyTorch</strong>; targeting IROS / ICRA / RA-L</div>
+            <div class="highlight">Safety layer architecture: LiDAR scan → occupancy check → MPPI re-plan → goal auto-detect FSM</div>
           </div>
           <div class="project-tags">
             <span class="tag">OmniVLA-7.5B</span><span class="tag">MPPI</span><span class="tag">Gradient MPC</span>
-            <span class="tag">KISS-ICP</span><span class="tag">ROS2</span><span class="tag">PyTorch</span><span class="tag">LiDAR</span>
+            <span class="tag">KISS-ICP</span><span class="tag">ROS2</span><span class="tag">PyTorch</span><span class="tag">LiDAR</span><span class="tag">Python</span>
           </div>
         </div>
       </div>
 
-      <!-- CLIMBING ROBOT — NEW -->
+      <!-- CLIMBING ROBOT -->
       <div class="project-card featured">
         <div class="project-img">
-          <img src="images/monkeybot.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"/>
+          <img src="images/monkeybot.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;"/>
         </div>
         <div class="project-body">
           <div class="project-top">
-            <div class="project-org">NYU TANDON — CREO LAB × INFINITE MACHINE · PROF. CHRISTOPHER CLARK</div>
-            <span class="project-status status-live">Ongoing</span>
+            <div class="project-org">NYU CREO Lab × Infinite Machine · Prof. Christopher Clark</div>
+            <span class="project-status status-live">● Ongoing MS Project</span>
           </div>
           <h3 class="project-title">Localization for a Cage-Climbing Robot — Sim to Real</h3>
-          <p class="project-desc">MS project at NYU CREO Lab in collaboration with Infinite Machine. Developing online and offline localization pipelines for a four-limbed robot that climbs grill/lattice structures. Currently in MuJoCo simulation; real robot deployment to follow.</p>
+          <p class="project-desc">Developing online and offline localization pipelines for a four-limbed robot that traverses 3D grill/lattice structures. The robot uses servo-driven grippers to climb cage bars. Work is currently in <strong>MuJoCo simulation</strong>; physical deployment follows.</p>
           <div class="project-highlights">
-            <div class="highlight">Offline localization in MuJoCo: particle filter fusing IMU, joint encoders, and camera-based bar-thickness range estimates</div>
-            <div class="highlight">Camera correction step (absolute position fix) dropped position error from 5–11 cm baseline to ~0.8 cm in sim</div>
-            <div class="highlight">Building real bar-thickness camera detector for transfer to physical robot — online localization next phase</div>
+            <div class="highlight"><strong>Offline localization:</strong> particle filter fusing IMU, joint encoders, and camera-estimated bar-thickness range</div>
+            <div class="highlight"><strong>Camera correction step</strong> reduced absolute position error from 5–11 cm baseline to <strong>~0.8 cm</strong> in sim</div>
+            <div class="highlight">Building real bar-thickness CNN detector for sim-to-real transfer — <strong>online localization</strong> next phase</div>
+            <div class="highlight">Architecture: MuJoCo env → particle filter state estimator → camera absolute fix → SE(3) pose estimate</div>
           </div>
           <div class="project-tags">
             <span class="tag">MuJoCo</span><span class="tag">ROS2</span><span class="tag">Particle Filter</span>
-            <span class="tag">Sensor Fusion</span><span class="tag">IMU</span><span class="tag">Camera</span><span class="tag">Sim-to-Real</span>
+            <span class="tag">IMU Fusion</span><span class="tag">Camera</span><span class="tag">Sim-to-Real</span><span class="tag">Python</span>
           </div>
         </div>
       </div>
@@ -255,16 +265,17 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <div class="project-org">NYU TANDON</div>
+            <div class="project-org">NYU Tandon</div>
             <span class="project-status status-completed">Completed</span>
           </div>
           <h3 class="project-title">Robust State Estimation via Factor Graph Optimization</h3>
-          <p class="project-desc">Multi-sensor fusion system for resilient indoor localization under slip and sensor noise — FGO-based optimization using GTSAM benchmarked against ground truth and raw odometry.</p>
+          <p class="project-desc">Multi-sensor fusion for resilient indoor localization under wheel slip and sensor noise. GTSAM-based FGO pipeline benchmarked against ground truth and dead-reckoning odometry.</p>
           <div class="project-highlights">
-            <div class="highlight">GTSAM-optimized FGO fusing LiDAR, IMU, and wheel encoders via ESP32</div>
-            <div class="highlight">Benchmarked against ground truth and odometry-only estimates under slip conditions</div>
+            <div class="highlight"><strong>Sensor stack:</strong> LiDAR + IMU + wheel encoders, all fused via GTSAM factor graph</div>
+            <div class="highlight"><strong>ESP32</strong> handles real-time odometry; GTSAM post-optimizes trajectory offline</div>
+            <div class="highlight">Compared FGO vs. raw odometry on ATE and RTE under deliberate slip scenarios</div>
           </div>
-          <div class="project-tags"><span class="tag">FGO</span><span class="tag">GTSAM</span><span class="tag">SLAM</span><span class="tag">LiDAR</span><span class="tag">IMU</span><span class="tag">ESP32</span><span class="tag">C</span></div>
+          <div class="project-tags"><span class="tag">FGO</span><span class="tag">GTSAM</span><span class="tag">LiDAR</span><span class="tag">IMU</span><span class="tag">ESP32</span><span class="tag">C</span><span class="tag">Python</span></div>
         </div>
       </div>
 
@@ -275,16 +286,17 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <div class="project-org">NYU TANDON</div>
+            <div class="project-org">NYU Tandon</div>
             <span class="project-status status-completed">Completed</span>
           </div>
           <h3 class="project-title">SLAM & State Estimation — EKF + Particle Filter</h3>
-          <p class="project-desc">Full localization pipeline from scratch: EKF and Particle Filter implementations, LiDAR-camera fusion, benchmarked across 3 real sensor datasets using ATE and RTE metrics.</p>
+          <p class="project-desc">Full 2D SLAM pipeline built from scratch. EKF and Particle Filter both implemented on a unicycle motion model; LiDAR-camera fusion for landmark association.</p>
           <div class="project-highlights">
-            <div class="highlight">Both filters built from scratch on unicycle motion model</div>
-            <div class="highlight">ATE & RTE benchmarked across 3 datasets — comparative convergence analysis delivered</div>
+            <div class="highlight"><strong>EKF:</strong> prediction via odometry, correction via LiDAR scan-match; linearized Jacobians computed by hand</div>
+            <div class="highlight"><strong>PF:</strong> SIR resampling, importance weights from beam model, convergence validated on 3 datasets</div>
+            <div class="highlight">ATE & RTE metrics; full comparative convergence report delivered</div>
           </div>
-          <div class="project-tags"><span class="tag">EKF</span><span class="tag">Particle Filter</span><span class="tag">LiDAR</span><span class="tag">Camera Fusion</span><span class="tag">Python</span></div>
+          <div class="project-tags"><span class="tag">EKF</span><span class="tag">Particle Filter</span><span class="tag">LiDAR</span><span class="tag">Camera Fusion</span><span class="tag">Python</span><span class="tag">NumPy</span></div>
         </div>
       </div>
 
@@ -295,18 +307,19 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <div class="project-org">GITAM UNIVERSITY</div>
+            <div class="project-org">GITAM University</div>
             <span class="project-status status-completed">Completed</span>
           </div>
           <h3 class="project-title">Exoskeleton Mobility Arm — EOG-Controlled Rehab System</h3>
-          <p class="project-desc">Multi-joint upper-limb robotic exoskeleton — full system from SolidWorks kinematics through fabrication, EOG sensor integration, real-time closed-loop control, and structured V&V testing.</p>
+          <p class="project-desc">Multi-joint upper-limb robotic exoskeleton for rehabilitation. Full design-build-test cycle: SolidWorks kinematic modeling, actuator selection, fabrication, sensor integration, and closed-loop PID control.</p>
           <div class="project-highlights">
-            <div class="highlight">SolidWorks kinematics → actuator selection → EOG real-time closed-loop control</div>
-            <div class="highlight">Co-Inventor, Indian Patent App. No. 202541131393</div>
+            <div class="highlight"><strong>EOG electrodes</strong> capture eye-movement signals → real-time PID closed-loop joint control</div>
+            <div class="highlight">SolidWorks kinematic chain → DH parameter analysis → motor torque sizing</div>
+            <div class="highlight">V&V test suite: step response, tracking error, fatigue cycling under realistic loads</div>
           </div>
           <div class="project-tags">
-            <span class="tag">SolidWorks</span><span class="tag">EOG Sensors</span><span class="tag">PID Control</span><span class="tag">Arduino</span>
-            <span class="patent-badge">⚖ Patent Filed</span>
+            <span class="tag">SolidWorks</span><span class="tag">EOG Sensors</span><span class="tag">PID</span><span class="tag">Arduino</span>
+            <span class="patent-badge">⚖ Co-Inventor · Patent Filed</span>
           </div>
         </div>
       </div>
@@ -318,16 +331,17 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <div class="project-org">NYU TANDON</div>
+            <div class="project-org">NYU Tandon</div>
             <span class="project-status status-completed">Completed</span>
           </div>
           <h3 class="project-title">Vision-Guided Robotic Tic-Tac-Toe</h3>
-          <p class="project-desc">Human-robot interactive system using CV for real-time board detection. NVIDIA Jetson Nano handles perception; Arduino Uno handles actuation. End-to-end from vision to pick-and-place.</p>
+          <p class="project-desc">Human-robot interactive game system. NVIDIA Jetson Nano runs perception; Arduino Uno drives servo actuation. Full end-to-end: board detection → minimax planning → pick-and-place.</p>
           <div class="project-highlights">
-            <div class="highlight">&gt;95% board detection accuracy under varying lighting conditions</div>
-            <div class="highlight">Sub-200ms decision loop: CV inference → motion planning → pick-and-place</div>
+            <div class="highlight"><strong>&gt;95%</strong> board detection accuracy under varying lighting via HSV masking + contour detection</div>
+            <div class="highlight"><strong>Sub-200ms</strong> full decision loop: vision inference → minimax → motor command</div>
+            <div class="highlight">Jetson ↔ Arduino serial bridge; inverse kinematics for precise piece placement</div>
           </div>
-          <div class="project-tags"><span class="tag">Computer Vision</span><span class="tag">Jetson Nano</span><span class="tag">OpenCV</span><span class="tag">Motion Planning</span><span class="tag">Arduino</span></div>
+          <div class="project-tags"><span class="tag">OpenCV</span><span class="tag">Jetson Nano</span><span class="tag">Minimax</span><span class="tag">IK</span><span class="tag">Arduino</span><span class="tag">Python</span></div>
         </div>
       </div>
 
@@ -338,18 +352,19 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <div class="project-org">GITAM UNIVERSITY</div>
+            <div class="project-org">GITAM University</div>
             <span class="project-status status-completed">Completed</span>
           </div>
           <h3 class="project-title">Real-Time Sign Language Interpreter — Edge AI</h3>
-          <p class="project-desc">Embedded vision system on Raspberry Pi translating sign language gestures to text at over 20 FPS with over 99% accuracy, optimized for ARM hardware.</p>
+          <p class="project-desc">On-device vision system on Raspberry Pi classifying 5 sign language gestures to text in real time, optimized for ARM Cortex-A without a GPU.</p>
           <div class="project-highlights">
-            <div class="highlight">&gt;99% classification accuracy, &gt;20 FPS on ARM — eliminated 15% label noise</div>
-            <div class="highlight">Co-Inventor, Indian Patent App. No. 202541085380</div>
+            <div class="highlight"><strong>&gt;99% accuracy</strong> at <strong>&gt;20 FPS</strong> on ARM — custom CNN quantized for Pi inference</div>
+            <div class="highlight">15% label noise eliminated via confidence-threshold relabeling pipeline</div>
+            <div class="highlight">MobileNet-style depthwise separable convolutions; TFLite inference engine</div>
           </div>
           <div class="project-tags">
-            <span class="tag">Raspberry Pi</span><span class="tag">Edge AI</span><span class="tag">CNN</span><span class="tag">Computer Vision</span>
-            <span class="patent-badge">⚖ Patent Filed</span>
+            <span class="tag">Raspberry Pi</span><span class="tag">TFLite</span><span class="tag">CNN</span><span class="tag">OpenCV</span><span class="tag">Edge AI</span>
+            <span class="patent-badge">⚖ Co-Inventor · Patent Filed</span>
           </div>
         </div>
       </div>
@@ -361,16 +376,17 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <div class="project-org">NYU TANDON</div>
+            <div class="project-org">NYU Tandon</div>
             <span class="project-status status-completed">Completed</span>
           </div>
           <h3 class="project-title">Real-Time Acoustic Propeller Classification</h3>
-          <p class="project-desc">Full-stack pipeline from embedded acquisition to ML inference — multi-microphone array with SPI communication detecting propeller acoustic signatures across varying RPM and noise conditions.</p>
+          <p class="project-desc">Full-stack pipeline from raw embedded audio acquisition to live ML inference. Multi-microphone array classifying propeller acoustic signatures across RPM conditions and background noise.</p>
           <div class="project-highlights">
-            <div class="highlight">SPI-linked Arduino → FFT/MFCC feature extraction → Random Forest classifier</div>
-            <div class="highlight">Validated end-to-end: hardware assembly through live model inference</div>
+            <div class="highlight"><strong>SPI-linked</strong> microphone array → Arduino ADC → FFT feature extraction → MFCC vectors</div>
+            <div class="highlight">Random Forest classifier trained on MFCC features; validated across 5 RPM bands</div>
+            <div class="highlight">End-to-end validated: hardware assembly → signal chain → live model inference loop</div>
           </div>
-          <div class="project-tags"><span class="tag">Embedded Systems</span><span class="tag">SPI</span><span class="tag">FFT/MFCC</span><span class="tag">Random Forest</span><span class="tag">Arduino</span></div>
+          <div class="project-tags"><span class="tag">SPI</span><span class="tag">FFT / MFCC</span><span class="tag">Random Forest</span><span class="tag">Arduino</span><span class="tag">Python</span></div>
         </div>
       </div>
 
@@ -437,8 +453,8 @@
 <div id="contact">
   <div class="contact-inner">
     <p class="section-label" style="text-align:center">// Let's Connect</p>
-    <h2 class="section-title">Open to Full-Time Roles</h2>
-    <p style="color:var(--muted);font-size:16px;margin-top:14px;line-height:1.7;">Targeting full-time roles in robotics engineering, autonomous navigation, SLAM, and perception systems. Available from May 2027.</p>
+    <h2 class="section-title">Open to Full-Time & Internship Roles</h2>
+    <p style="color:var(--muted);font-size:16px;margin-top:14px;line-height:1.7;">Actively seeking <strong style="color:var(--text)">internships now</strong> and <strong style="color:var(--text)">full-time roles from May 2027</strong> in robotics engineering, autonomous navigation, SLAM, and perception systems. Open to on-site anywhere.</p>
     <div class="contact-links">
       <a href="mailto:st5745@nyu.edu" class="contact-link">📧 st5745@nyu.edu</a>
       <a href="https://linkedin.com/in/sriya-tulluri" class="contact-link" target="_blank">💼 LinkedIn</a>
