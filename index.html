@@ -461,9 +461,9 @@ footer p { color: var(--muted); font-family: var(--mono); font-size: 11px; }
       <img class="m-hero" src="images/nagoya.jpeg" alt="Nagoya wheelchair robot">
       <p class="slide-desc">Funded research under Assoc. Prof. Hiroyuki Okuda. Deployed <strong>OmniVLA-7.5B</strong> on a WHILL CR2 powered wheelchair. Designed a real-time safety framework layered on top of the VLA — no retraining — combining MPPI, gradient MPC, and KISS-ICP LiDAR odometry.</p>
       
-      <figure class="m-video"><video controls playsinline preload="metadata" poster="images/nagoya-demo-poster.jpg"><source src="videos/nagoya-demo.mp4" type="video/mp4"></video><figcaption>Safety layer running on the real WHILL wheelchair: live camera feed, LiDAR point cloud and the obstacle cost map (RViz, 2× speed)</figcaption></figure>
+      <figure class="m-video"><video controls playsinline preload="metadata"><source src="nagoya-demo.mp4#t=0.5" type="video/mp4"></video><figcaption>Safety layer running on the real WHILL wheelchair: live camera feed, LiDAR point cloud and the obstacle cost map (RViz, 2× speed)</figcaption></figure>
       <h4 class="m-h">Highlights</h4>
-      <div class="slide-bullets"><div class="bullet"><div class="bullet-dot"></div><div><strong>0% → 100%</strong> hard-path obstacle avoidance across 72 real-robot trials</div></div><div class="bullet"><div class="bullet-dot"></div><div><strong>4× faster</strong> task completion — gradient MPC (Adam optimizer) vs. baseline MPPI</div></div><div class="bullet"><div class="bullet-dot"></div><div>Pipeline: LiDAR scan → occupancy check → MPPI re-plan → goal auto-detect FSM</div></div><div class="bullet"><div class="bullet-dot"></div><div>KISS-ICP odometry integrated in <strong>ROS2 / PyTorch</strong>; targeting IROS / ICRA / RA-L</div></div></div>
+      <div class="slide-bullets"><div class="bullet"><div class="bullet-dot"></div><div><strong>0% → 100%</strong> hard-path obstacle avoidance across 72 real-robot trials</div></div><div class="bullet"><div class="bullet-dot"></div><div><strong>4× faster</strong> task completion — gradient MPC (Adam optimizer) vs. baseline MPPI</div></div><div class="bullet"><div class="bullet-dot"></div><div>Pipeline: LiDAR scan → occupancy check → MPPI re-plan → goal auto-detect FSM</div></div><div class="bullet"><div class="bullet-dot"></div><div>KISS-ICP odometry integrated in <strong>ROS2 / PyTorch</strong></div></div></div>
       
       <div class="slide-tags"><span class="tag">OmniVLA-7.5B</span><span class="tag">MPPI</span><span class="tag">Gradient MPC</span><span class="tag">KISS-ICP</span><span class="tag">ROS2</span><span class="tag">PyTorch</span><span class="tag">LiDAR</span></div>
     </template>
@@ -565,7 +565,7 @@ footer p { color: var(--muted); font-family: var(--mono); font-size: 11px; }
     <div class="skill-card"><div class="skill-icon">🤖</div><div class="skill-name">VLA & Foundation Models</div><ul class="skill-items"><li>VLAs: OmniVLA-7.5B, RT-2, OpenVLA</li><li>CNN, LSTM, GAN</li><li>PyTorch, TensorFlow</li><li>Imitation Learning, RL</li></ul></div>
     <div class="skill-card"><div class="skill-icon">⚙️</div><div class="skill-name">Embedded & Control</div><ul class="skill-items"><li>Arduino, ESP32, Raspberry Pi</li><li>Jetson Nano · SPI / UART / I2C</li><li>MPPI, Gradient MPC, PID</li><li>Optimal Control</li><li>Real-Time Control Loops</li></ul></div>
     <div class="skill-card"><div class="skill-icon">💻</div><div class="skill-name">Software</div><ul class="skill-items"><li>Python, C</li><li>ROS2, MuJoCo Simulation</li><li>Linux, Git, MATLAB</li><li>OpenCV, TensorFlow/Keras</li></ul></div>
-    <div class="skill-card"><div class="skill-icon">📄</div><div class="skill-name">Research & IP</div><ul class="skill-items"><li>2 Indian Patents Filed</li><li>Peer-Reviewed Publication</li><li>IROS / ICRA / RA-L Targeting</li><li>Technical Documentation</li></ul></div>
+    <div class="skill-card"><div class="skill-icon">📄</div><div class="skill-name">Research & IP</div><ul class="skill-items"><li>2 Indian Patents Filed</li><li>Peer-Reviewed Publication</li><li>Technical Documentation</li></ul></div>
   </div>
 </section>
 
